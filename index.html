@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العياط في إيدك</title>
+    <style>
+        :root {
+            --bg: #0b132b;
+            --card: #1c2541;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --gold: #d4af37;
+            --navy: #0f294a;
+            --border: #2d3b5e;
+        }
+
+        body.light {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --gold: #b8860b;
+            --navy: #0f294a;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px;
+        }
+
+        header {
+            background: var(--navy);
+            color: #fff;
+            padding: 14px;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .title-box h1 {
+            font-size: 18px;
+            color: #f5c518;
+        }
+
+        .title-box small {
+            font-size: 11px;
+            color: #e2e8f0;
+        }
+
+        .btns-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .h-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .h-btn.admin-active {
+            background: #f5c518;
+            color: #0b132b;
+            font-weight: bold;
+        }
+
+        #searchBox {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        #searchBox::placeholder {
+            color: #cbd5e1;
+        }
+
+        .sub-strip {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 14px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 14px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-head h2 {
+            font-size: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .cat-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .cat-item .ico {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .cat-item .name {
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .cat-item .cnt {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .list-header {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: #f5c518;
+            color: #0b132b;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .place-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .place-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .place-name {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .place-tag {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: rgba(245, 197, 24, 0.18);
+            color: #f5c518;
+        }
+
+        body.light .place-tag {
+            color: #0f294a;
+            background: rgba(15, 41, 74, 0.12);
+        }
+
+        .fav-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .place-details {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .actions-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .act-link {
+            text-decoration: none;
+            text-align: center;
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .call { background: #15803d; }
+        .wa { background: #16a34a; }
+        .map { background: #2563eb; }
+
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .approve-btn {
+            flex: 1;
+            background: #16a34a;
+            color: #fff;
+            border: none;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reject-btn {
+            flex: 1;
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-fab {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f5c518;
+            color: #0b132b;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            z-index: 60;
+        }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 100;
+            padding: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-bg.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--card);
+            border: 1px solid var(--gold);
+            border-radius: 14px;
+            padding: 16px;
+            width: 100%;
+            max-width: 440px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .close-x {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .gps-btn {
+            width: 100%;
+            margin-top: 5px;
+            padding: 7px;
+            border-radius: 7px;
+            border: 1px dashed var(--gold);
+            background: transparent;
+            color: var(--text);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 9px;
+            background: #f5c518;
+            color: #0b132b;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .msg-box {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-bar">
+        <div class="title-box" onclick="goHome()" style="cursor:pointer;">
+            <h1>العياط في إيدك</h1>
+            <small>دليل خدمات ومحلات مركز العياط</small>
+        </div>
+        <div class="btns-row">
+            <button type="button" class="h-btn" id="adminBtn" onclick="toggleAdminMode()">الطلبات (0)</button>
+            <button type="button" class="h-btn" onclick="openFavs()">المفضلة</button>
+            <button type="button" class="h-btn" id="modeBtn" onclick="switchMode()">نهاري</button>
+        </div>
+    </div>
+    <input type="text" id="searchBox" placeholder="ابحث باسم المحل أو العيادة أو القرية في العياط..." oninput="doSearch()">
+</header>
+
+<div class="sub-strip">
+    إعداد وتطوير: محمد عمرو سعد • أي إضافة جديدة تخضع لمراجعة الإدارة قبل النشر
+</div>
+
+<div class="container">
+    <!-- الأقسام الأساسية ظاهرة مباشرة -->
+    <div id="homeView">
+        <div class="section-head">
+            <h2>أقسام الدليل</h2>
+            <span id="approvedCount" style="font-size:12px; color:var(--muted);"></span>
+        </div>
+
+        <div class="grid">
+            <div class="cat-item" onclick="openCat('العيادات')">
+                <span class="ico">🩺</span>
+                <span class="name">العيادات</span>
+                <span class="cnt" id="cnt-العيادات">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('الصيدليات')">
+                <span class="ico">💊</span>
+                <span class="name">الصيدليات</span>
+                <span class="cnt" id="cnt-الصيدليات">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('المخابز')">
+                <span class="ico">🥖</span>
+                <span class="name">المخابز</span>
+                <span class="cnt" id="cnt-المخابز">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('صالونات الحلاقة')">
+                <span class="ico">✂️</span>
+                <span class="name">صالونات الحلاقة</span>
+                <span class="cnt" id="cnt-صالونات الحلاقة">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('الجزارة')">
+                <span class="ico">🥩</span>
+                <span class="name">الجزارة</span>
+                <span class="cnt" id="cnt-الجزارة">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('المكتبات')">
+                <span class="ico">📚</span>
+                <span class="name">المكتبات</span>
+                <span class="cnt" id="cnt-المكتبات">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('سناتر التعليم')">
+                <span class="ico">🎓</span>
+                <span class="cnt" id="cnt-سناتر التعليم">0 مكان</span>
+            </div>
+            <div class="cat-item" onclick="openCat('المطاعم والكافيهات')">
+                <span class="ico">🍔</span>
+                <span class="name">المطاعم والكافيهات</span>
+                <span class="cnt" id="cnt-المطاعم والكافيهات">0 مكان</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- عرض الأماكن أو الطلبات -->
+    <div id="listView" class="hide">
+        <div class="list-header">
+            <strong id="listTitle">القسم</strong>
+            <button type="button" class="back-btn" onclick="goHome()">رجوع للأقسام</button>
+        </div>
+        <div id="cardsArea"></div>
+    </div>
+</div>
+
+<button type="button" class="add-fab" onclick="openModal()">+ إرسال طلب إضافة مكان</button>
+
+<!-- نافذة إرسال طلب إضافة -->
+<div class="modal-bg" id="addModal">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h3>إرسال طلب إضافة مكان</h3>
+            <button type="button" class="close-x" onclick="closeModal()">×</button>
+        </div>
+        <form onsubmit="submitRequest(event)">
+            <div class="field">
+                <label>اسم المحل أو العيادة *</label>
+                <input type="text" id="inpName" required placeholder="مثال: عيادة د. أحمد - صيدلية النور">
+            </div>
+            <div class="field">
+                <label>القسم *</label>
+                <select id="inpCat" required>
+                    <option value="العيادات">العيادات</option>
+                    <option value="الصيدليات">الصيدليات</option>
+                    <option value="المخابز">المخابز</option>
+                    <option value="صالونات الحلاقة">صالونات الحلاقة</option>
+                    <option value="الجزارة">الجزارة</option>
+                    <option value="المكتبات">المكتبات</option>
+                    <option value="سناتر التعليم">سناتر التعليم</option>
+                    <option value="المطاعم والكافيهات">المطاعم والكافيهات</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>القرية أو المنطقة في العياط *</label>
+                <input type="text" id="inpArea" required placeholder="مثال: بندر العياط - برنشت - المتانيا">
+            </div>
+            <div class="field">
+                <label>العنوان بالتفصيل *</label>
+                <input type="text" id="inpAddress" required placeholder="مثال: شارع المحطة بجوار المسجد">
+            </div>
+            <div class="field">
+                <label>رقم الهاتف *</label>
+                <input type="tel" id="inpPhone" required placeholder="010xxxxxxxx">
+            </div>
+            <div class="field">
+                <label>رابط الخريطة (اختياري)</label>
+                <input type="text" id="inpMap" placeholder="https://maps.google.com/...">
+                <button type="button" class="gps-btn" onclick="fillGPS()">تحديد موقعي الحالي (GPS)</button>
+            </div>
+            <div class="field">
+                <label>مواعيد العمل أو ملاحظات</label>
+                <textarea id="inpNotes" rows="2" placeholder="مثال: مفتوح يومياً من 9 صباحاً حتى 11 مساءً"></textarea>
+            </div>
+            <button type="submit" class="save-btn">إرسال الطلب للمراجعة</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    var CATS = [
+        "العيادات", "الصيدليات", "المخابز", "صالونات الحلاقة",
+        "الجزارة", "المكتبات", "سناتر التعليم", "المطاعم والكافيهات"
+    ];
+
+    var initialApproved = [
+        {
+            id: 101,
+            name: "عيادة د. محمود عبد الرحمن",
+            cat: "العيادات",
+            area: "بندر العياط",
+            address: "شارع الجيش أمام المحطة",
+            phone: "01000000001",
+            map: "https://maps.google.com/?q=29.6197,31.2575",
+            notes: "الكشف من 5 مساءً إلى 10 مساءً"
+        },
+        {
+            id: 102,
+            name: "مخبز البركة الآلي",
+            cat: "المخابز",
+            area: "برنشت - العياط",
+            address: "الشارع الرئيسي",
+            phone: "01000000002",
+            map: "https://maps.google.com/?q=29.6650,31.2450",
+            notes: "عيش بلدي وسياحي وفينو"
+        },
+        {
+            id: 103,
+            name: "صالون الفارس للحلاقة",
+            cat: "صالونات الحلاقة",
+            area: "بندر العياط",
+            address: "شارع الجمهورية",
+            phone: "01000000003",
+            map: "",
+            notes: "حلاقة وعناية يومياً"
+        }
+    ];
+
+    var initialPending = [
+        {
+            id: 201,
+            name: "مكتبة الأمل للأدوات المدرسية",
+            cat: "المكتبات",
+            area: "برنشت - العياط",
+            address: "بجوار المركز الصحي",
+            phone: "01000000009",
+            map: "",
+            notes: "تصوير وطباعة وأدوات مدرسية"
+        }
+    ];
+
+    var memApproved = initialApproved.slice();
+    var memPending = initialPending.slice();
+    var memFavs = [];
+    var currentCat = "";
+    var isAdminUnlocked = false;
+    var ADMIN_PASS = "1234"; // يمكنك تغيير كلمة سر الأدمن من هنا
+
+    function loadData() {
+        try {
+            var a = localStorage.getItem("ayyat_approved_places");
+            var p = localStorage.getItem("ayyat_pending_places");
+            var f = localStorage.getItem("ayyat_fav_places");
+            if (a) memApproved = JSON.parse(a);
+            if (p) memPending = JSON.parse(p);
+            if (f) memFavs = JSON.parse(f);
+        } catch (err) {}
+    }
+
+    function saveData() {
+        try {
+            localStorage.setItem("ayyat_approved_places", JSON.stringify(memApproved));
+            localStorage.setItem("ayyat_pending_places", JSON.stringify(memPending));
+            localStorage.setItem("ayyat_fav_places", JSON.stringify(memFavs));
+        } catch (err) {}
+    }
+
+    function refreshCounts() {
+        document.getElementById("adminBtn").textContent = "الطلبات (" + memPending.length + ")";
+        document.getElementById("approvedCount").textContent = "الأماكن المعتمدة: " + memApproved.length;
+        for (var i = 0; i < CATS.length; i++) {
+            var cName = CATS[i];
+            var count = 0;
+            for (var j = 0; j < memApproved.length; j++) {
+                if (memApproved[j].cat === cName) count++;
+            }
+            var el = document.getElementById("cnt-" + cName);
+            if (el) el.textContent = count + " مكان";
+        }
+    }
+
+    function goHome() {
+        currentCat = "";
+        document.getElementById("searchBox").value = "";
+        document.getElementById("listView").classList.add("hide");
+        document.getElementById("homeView").classList.remove("hide");
+        refreshCounts();
+    }
+
+    function showList(title) {
+        document.getElementById("homeView").classList.add("hide");
+        document.getElementById("listView").classList.remove("hide");
+        document.getElementById("listTitle").textContent = title;
+    }
+
+    function openCat(catName) {
+        currentCat = catName;
+        var filtered = [];
+        for (var i = 0; i < memApproved.length; i++) {
+            if (memApproved[i].cat === catName) filtered.push(memApproved[i]);
+        }
+        showList("قسم: " + catName);
+        renderPlaces(filtered, false);
+    }
+
+    function openFavs() {
+        var favList = [];
+        for (var i = 0; i < memApproved.length; i++) {
+            if (memFavs.indexOf(memApproved[i].id) !== -1) {
+                favList.push(memApproved[i]);
+            }
+        }
+        showList("الأماكن المفضلة");
+        renderPlaces(favList, false);
+    }
+
+    function toggleAdminMode() {
+        if (!isAdminUnlocked) {
+            var pass = prompt("أدخل رمز الأدمن للموافقة على الطلبات أو رفضها:");
+            if (pass !== ADMIN_PASS) {
+                alert(
